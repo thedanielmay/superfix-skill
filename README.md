@@ -252,7 +252,7 @@ Install from the marketplace in this repo:
 Or link a local checkout into your skills folder:
 
 ```
-ln -s ~/projects/agent-tools/skills/superfix-skill/skills/superfix ~/.claude/skills/superfix
+ln -s /path/to/superfix-skill/skills/superfix ~/.claude/skills/superfix
 ```
 
 More ways to install follow.
@@ -366,4 +366,4 @@ Known limits: Qik configuration support is provisional. Pictures of Qik draft pa
 
 ## Hooks
 
-A clone does not carry hooks, so run `scripts/install-hooks.sh` once after cloning. It links `scripts/hooks/pre-commit` into `.git/hooks`, and every commit is then checked by `~/projects/agent-tools/tools/skills-check/check.py`; set `SKILLS_CHECK` if the checker lives somewhere else. It refuses a commit whose `SKILL.md` and `.claude-plugin/plugin.json` versions disagree, and one that ships changes without a matching `vX.Y.Z` tag.
+`scripts/install-hooks.sh` links `scripts/hooks/pre-commit` into `.git/hooks`, which a clone does not carry. The hook runs the skills checker before each commit: it refuses a `SKILL.md` and `.claude-plugin/plugin.json` version mismatch, and a change shipped without its matching `vX.Y.Z` tag. Set `SKILLS_CHECK` to the checker's path if it is not where the hook expects it; it is optional maintainer tooling, and without a checker available the hook blocks the commit.
