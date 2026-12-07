@@ -363,3 +363,7 @@ Since 1.4.0 the picture step writes a Python script from `references/evidence.md
 In production; it supersedes `change-pipeline`. The classification rules and phase sequences live in the SKILL.md files; the long parts live in `skills/superfix/references/`. See [CHANGELOG.md](CHANGELOG.md) for what changed in each release, and [docs/guide/versions.md](docs/guide/versions.md) for the earlier release history.
 
 Known limits: Qik configuration support is provisional. Pictures of Qik draft pages are untested (they need the one-time saved login above). The 61 skill-text tests check that the new wording is present, not that the rules work. The redaction, solved check and skill text test scripts run in CI on every pull request; the two work order suites still run only on this Mac, because they need `sandbox-exec` and local fixtures.
+
+## Hooks
+
+A clone does not carry hooks, so run `scripts/install-hooks.sh` once after cloning. It links `scripts/hooks/pre-commit` into `.git/hooks`, and every commit is then checked by `~/projects/agent-tools/tools/skills-check/check.py`; set `SKILLS_CHECK` if the checker lives somewhere else. It refuses a commit whose `SKILL.md` and `.claude-plugin/plugin.json` versions disagree, and one that ships changes without a matching `vX.Y.Z` tag.

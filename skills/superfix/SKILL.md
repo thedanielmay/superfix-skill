@@ -9,7 +9,7 @@ description: >-
   change to an opened PR with CI green, and stops for approval before fixing.
 license: MIT
 metadata:
-  version: "1.12.2"
+  version: "1.12.3"
 ---
 
 # Superfix Orchestrator (version 1.12.2)

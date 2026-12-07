@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.12.3 - 2026-12-07
+
+- The version and tag gate now travels with the repo. `scripts/hooks/pre-commit` runs the agent-tools skills checker, and `scripts/install-hooks.sh` links it into `.git/hooks`, which a clone does not carry. `SKILLS_CHECK` points the hook at a copy of the checker kept elsewhere.
+
 ## 1.12.2 - 2026-11-26
 
 - Model and effort policy: when the user has their own rule that sends build work to another executor, for example a global instruction file, Superfix follows it for implementation steps. Other users keep the model and effort table. The fix agent dispatch says the same.
